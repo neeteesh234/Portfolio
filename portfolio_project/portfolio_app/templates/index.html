@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitish - Portfolio</title>
+    {% comment %} <link rel="stylesheet" href="{% static 'styles.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">MY PORTAL</PORTAL></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="{% static 'resume/ThinknextDA.pdf' %}" target="_blank">Resume</a></li>
+            {% comment %} <li><a href="#contact">Resume</a></li> {% endcomment %}
+            {% if user.is_authenticated %}
+                {% comment %} <li><a href="/logout">Logout</a></li> {% endcomment %}
+            {% else %}
+                {% comment %} <li><a href="/login">Login</a></li> {% endcomment %}
+                {% comment %} <li><a href="/signup">Signup</a></li> {% endcomment %}
+            {% endif %}
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>p
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section hero">
+        <div class="hero-content">
+            <h1>Hi, I'm Nitish Kumar</h1>
+            <p>I'm a passionate Data Scientist | skilled in turning raw data into meaningful insights and impactful solutions.</p>
+            <p>Welcome to my portfolio — explore my projects, skills, and professional journey.</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <img src="{% static "image/Profile.jpeg" %}" alt="Profile Picture" class="profile-img">
+            <div class="about-text">
+                {% comment %} <p>I'm a passionate Full Stack Developer with 5 years of experience in building web applications. I specialize in creating user-friendly interfaces and robust backend systems.</p> {% endcomment %}
+                {% comment %} <p>My expertise includes modern JavaScript frameworks, responsive design, and RESTful APIs. I love tackling complex problems and delivering high-quality solutions.</p> {% endcomment %}
+                <p>I’m Nitish Kumar, a Data Science enthusiast with a strong academic background in Computer Science and hands-on experience in real-world data projects. I love solving complex problems using data and enjoy transforming business needs into actionable insights.</p>
+                <p>Over the past year, I’ve worked on projects involving customer churn prediction, sentiment analysis, and flight fare forecasting. My goal is to keep learning, building, and collaborating in the field of AI and data science.</p>
+                <p>When I’m not coding, you can find me exploring new AI tools, writing technical blogs, traveling or gaming 🎮.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="{% static "image/home.png" %}" alt="Project 1">
+                <h3>Project One</h3>
+                <p>A web application for task management built with React and Node.js.</p>
+                <a href="https://neeteesh234.github.io/DemoWebPages/" class="project-link">View Project</a>
+            </div>
+            <div class="project-card">
+                <img src="{% static "image/home.png" %}" alt="Project 2">
+                <h3>Project Two</h3>
+                <p>An e-commerce platform with secure payment integration.</p>
+                <a href="https://neeteesh234.github.io/weather-website/" class="project-link">View Project</a>
+            </div>
+            <div class="project-card">
+                <img src="{% static "image/project.jpg" %}" alt="Project 3">
+                <h3>Project Three</h3>
+                <p>A social media dashboard with real-time analytics.</p>
+                <a href="https://neeteesh234.github.io/Netflix-Clone/" class="project-link">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    {% comment %} <section id="skills" class="section">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item">HTML5</div>
+            <div class="skill-item">CSS3</div>
+            <div class="skill-item">JavaScript</div>
+            <div class="skill-item">React</div>
+            <div class="skill-item">Node.js</div>
+            <div class="skill-item">MongoDB</div>
+            <div class="skill-item">Git</div>
+            <div class="skill-item">REST APIs</div>
+        </div>
+    </section> {% endcomment %}
+    <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-item">Python</div>
+        <div class="skill-item">NumPy</div>
+        <div class="skill-item">Pandas</div>
+        <div class="skill-item">Matplotlib</div>
+        <div class="skill-item">Seaborn</div>
+        <div class="skill-item">Scikit-Learn</div>
+        <div class="skill-item">TensorFlow</div>
+        <div class="skill-item">Keras</div>
+        <div class="skill-item">SQL</div>
+        <div class="skill-item">Power BI</div>
+        <div class="skill-item">MS Excel</div>
+        <div class="skill-item">NLP</div>
+        <div class="skill-item">Data Visualization</div>
+        <div class="skill-item">Data Analysis</div>
+        <div class="skill-item">Machine Learning</div>
+        <div class="skill-item">Deep Learning</div>
+        <div class="skill-item">Model Deployment</div>
+    </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2>Contact Me</h2>
+        <form id="contact-form" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit" class="cta-button">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 John Doe. All rights reserved.</p>
+        {% comment %} <p>Feel free to reach out for collaborations or just a chat!</p> {% endcomment %}
+        <div class="social-links">
+            {% comment %} <a href="linkedin.com/in/nitish-71a249250/" target="_blank">LinkedIn</a> {% endcomment %}
+            <a href="https://www.youtube.com/@CodeStreamLearning" target="_blank">YouTube</a>
+            <a href="https://linkedin.com/in/nitish-71a249250/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/neeteesh234" target="_blank">GitHub</a>
+            <a href="https://x.com/home" target="_blank">Twitter (X)</a>
+
+        </div>
+    </footer>
+
+    {% comment %} <script src="{% static 'script.js' %}"></script> {% endcomment %}
+    <script src="{% static 'javascript/script.js' %}"></script>
+</body>
+</html>
+
+
